@@ -3,21 +3,55 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111219">
-<meta name="description" content="新発田のあやめバス。乗る停留所・降りる停留所と発車予定をスマホで確認。">
-<title>新発田バスネットワークマップ</title>
+<meta name="description" content="新潟県30市町村の停留所と路線地図。初期表示は新発田のあやめバス。">
+<title>新潟県バスネットワークマップ</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css">
-<script src="vendor/leaflet/leaflet.js"></script><script type="module" src="app.mjs"></script>
+<script src="vendor/leaflet/leaflet.js"></script><script type="module" src="app.mjs"></script><script type="module" src="area.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#search">停留所検索へ</a>
+<a class="skip" href="#area">表示エリア選択へ</a>
 <header class="mast">
  <div class="mast-inner">
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 32V14q0-4 4-4h16q4 0 4 4v18M12 24h24M12 32h24M15 32v5m18-5v5M18 28h1m10 0h1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>SB / 01</span></div>
-  <div><div class="eyebrow">SHIBATA // TRANSIT NETWORK</div><h1>新発田<span>バスマップ</span></h1></div>
-  <div class="mast-meta"><b>あやめバス</b><span>新発田市街地循環</span></div>
+  <div><div class="eyebrow">NIIGATA // TRANSIT NETWORK</div><h1>新潟県<span>バスマップ</span></h1></div>
+  <div class="mast-meta"><b id="mast-area">新発田市</b><span id="mast-sub">あやめバス・発車予定</span></div>
  </div>
 </header>
 <main class="wrap">
+ <div class="area-bar"><label for="area"><span>AREA / 表示エリア</span><strong>市町村を切り替え</strong></label>
+ <select id="area"><option value="ayame" selected>新発田市（あやめバス・時刻表）</option><option value="all">新潟県全体</option><optgroup label="県データ・市町村別（2022年度）">
+   <option value="15100">新潟市</option>
+   <option value="15202">長岡市</option>
+   <option value="15204">三条市</option>
+   <option value="15205">柏崎市</option>
+   <option value="15206">新発田市（県データ）</option>
+   <option value="15208">小千谷市</option>
+   <option value="15209">加茂市</option>
+   <option value="15210">十日町市</option>
+   <option value="15211">見附市</option>
+   <option value="15212">村上市</option>
+   <option value="15213">燕市</option>
+   <option value="15216">糸魚川市</option>
+   <option value="15217">妙高市</option>
+   <option value="15218">五泉市</option>
+   <option value="15222">上越市</option>
+   <option value="15223">阿賀野市</option>
+   <option value="15224">佐渡市</option>
+   <option value="15225">魚沼市</option>
+   <option value="15226">南魚沼市</option>
+   <option value="15227">胎内市</option>
+   <option value="15307">聖籠町</option>
+   <option value="15342">弥彦村</option>
+   <option value="15361">田上町</option>
+   <option value="15385">阿賀町</option>
+   <option value="15405">出雲崎町</option>
+   <option value="15461">湯沢町</option>
+   <option value="15482">津南町</option>
+   <option value="15504">刈羽村</option>
+   <option value="15581">関川村</option>
+   <option value="15586">粟島浦村</option>
+ </optgroup></select><span class="area-note" id="area-note">県内30市町村の路線・停留所に切り替えできます。</span></div>
+ <div id="ayame-view">
  <section class="intro" aria-label="対象路線"><p>停留所から、乗るバスを見つける。</p><span><b id="summary">4 方面</b> / あやめバス対応 <i>予定ダイヤ</i></span></section>
  <div class="layout">
   <section class="map-frame" aria-label="停留所地図">
@@ -43,6 +77,30 @@
   </section>
  </div>
  <footer>路線・時刻：<a href="https://www.city.shibata.lg.jp/kurashi/kotsu/bus/ayame/1001436.html">新発田市 あやめバス公式案内</a> · <a href="https://www.city.shibata.lg.jp/kurashi/kotsu/bus/1024502.html">現在位置・運行変更（市案内）</a> ／ 停留所：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P11-2022.html">国土交通省 P11（2022年版、CC BY 4.0、加工）</a> ／ 祝日：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府</a> ／ 背景：<a href="https://maps.gsi.go.jp/">地理院タイル</a><br>位置を確認できない停留所も一覧と時刻表に掲載。現在地は許可時のみ取得し、アプリに保存しません。<a href="https://github.com/kumi0708/shibata-bus-network-map">GitHub</a></footer>
+ </div>
+ <section id="pref-view" hidden aria-label="新潟県バス路線・停留所">
+ <div class="intro"><p id="pref-heading">県内のバス停留所と路線</p><span><b id="pref-summary" role="status">地図データを読み込み中…</b> <i>2022年度のデータ</i></span></div>
+ <p class="pref-caution" id="pref-caution">この画面は2022年度版の路線・停留所です。現在の運行・時刻は公式案内でお確かめください。</p>
+ <div class="layout">
+  <section class="map-frame" aria-label="県内の路線地図">
+   <div class="section-bar"><div><span>01 / MAP</span><h2>バス停と路線</h2></div><div class="map-actions"><button type="button" id="pref-home">全体</button><button type="button" id="pref-locate">◎ 現在地</button></div></div>
+   <div id="pref-map" role="region" aria-label="県内のバス路線と停留所の地図"></div>
+   <div class="map-note"><span>● 停留所（広域表示では市町村ごとの件数）　━ 路線（色は事業者別）</span><span id="pref-locstatus" role="status"></span></div>
+  </section>
+  <section class="controls" aria-label="県内の停留所を探す">
+   <div class="section-bar"><div><span>02 / NETWORK</span><h2>停留所を探す</h2></div></div>
+   <div class="panel">
+    <label for="pref-query">停留所・路線名で探す</label><input id="pref-query" type="search" placeholder="例：新潟駅、萬代橋" autocomplete="off">
+    <label for="pref-operator">事業者で絞り込む</label><select id="pref-operator"></select>
+    <div class="pref-toggles"><label><input type="checkbox" id="pref-show-lines" checked> 路線</label><label><input type="checkbox" id="pref-show-stops" checked> 停留所</label></div>
+    <div id="pref-detail" aria-live="polite" class="pref-detail"><p class="hint">停留所を選ぶと掲載路線を表示します。</p></div>
+    <p id="pref-results" class="hint" role="status"></p><ul id="pref-list" class="stoplist pref-list"></ul><button type="button" id="pref-more" hidden>さらに表示</button>
+    <p id="pref-official" class="hint"></p>
+   </div>
+  </section>
+ </div>
+ <footer>出典：国土交通省 国土数値情報 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P11-2022.html">バス停留所 P11</a>・<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N07-2022.html">バスルート N07</a>（各2022年度）・<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">行政区域 N03</a>（2026年1月1日）、加工。背景：<a href="https://maps.gsi.go.jp/">地理院タイル</a>。<a href="https://github.com/kumi0708/shibata-bus-network-map">GitHub</a></footer>
+ </section>
  <noscript>この地図と時刻表の検索には JavaScript が必要です。</noscript>
 </main>
 </body></html>

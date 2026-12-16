@@ -32,3 +32,11 @@ export function haversine(a,b){
  const v=Math.sin(d/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(e/2)**2;
  return 12742000*Math.asin(Math.sqrt(Math.min(1,v)));
 }
+
+const festivalStops=new Set(['新発田市役所前','中町','石川小路']);
+export function ayameException(date, from='', to=''){
+ const monthDay=date.slice(5);
+ if(monthDay>='12-29'||monthDay<='01-03')return 'year-end';
+ if(date==='2027-01-10' && (festivalStops.has(from)||festivalStops.has(to)))return 'festival-stop';
+ return null;
+}

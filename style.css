@@ -66,3 +66,19 @@ footer{padding:18px 0 22px;line-height:1.75}
 .station-pin.active{background:#cf4b0a;box-shadow:0 0 0 2px #822807}.station-pin.terminal{background:#007078}.station-pin.hub{border-radius:2px}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:10px}.schedule{grid-column:auto}.mast-meta{display:none}.stamp{width:45px;min-width:45px}.stamp svg{width:30px;height:30px}#map{height:clamp(300px,68vw,465px)}.intro{padding:8px 0}.intro p{font-size:14px}.section-bar{min-height:56px}.time-row{grid-template-columns:1fr;gap:3px}.stoplist{max-height:122px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.area-bar{display:grid;grid-template-columns:auto minmax(0,370px) minmax(0,1fr);align-items:center;gap:10px 15px;border-bottom:1px solid #8b552e;padding:9px 0;background:var(--ink)}
+.area-bar label{display:grid;line-height:1.2;gap:4px}.area-bar label span{color:var(--accent);font:700 10px ui-monospace,monospace;letter-spacing:.08em}
+.area-bar select{min-height:44px;width:100%;padding:7px 10px;border-color:#b96e3c;font-weight:750}
+.area-note{color:var(--muted);font-size:12px}
+#pref-map{height:clamp(420px,49vw,655px);background:#efede1;isolation:isolate}
+.pref-caution{margin:0 0 9px;border-left:3px solid var(--accent);padding:5px 8px;color:var(--text);background:#30231f;font-size:13px}
+#pref-operator,#pref-query{width:100%;min-height:43px;padding:6px 8px}
+.pref-toggles{display:flex;gap:19px;align-items:center;min-height:37px}
+.pref-toggles input{accent-color:var(--accent)}
+.pref-list{max-height:310px}
+.pref-detail{border:1px solid #57463c;padding:7px 9px;overflow-wrap:anywhere}
+.pref-detail h3{margin:0;font-size:17px}.pref-detail p{margin:2px 0}.pref-detail ul{max-height:116px;overflow:auto;margin:5px 0;padding-left:18px;font-size:13px}
+#pref-locstatus:not(:empty){display:block;color:var(--cool)}
+.pref-bubble{display:grid;place-items:center;min-width:32px;height:28px;border:1.5px solid #fff;outline:1px solid #6c360f;border-radius:4px;background:#7c370a;color:#fff;padding-inline:3px;font:800 12px ui-monospace,monospace}
+@media(max-width:760px){.area-bar{grid-template-columns:minmax(0,1fr);gap:5px}.area-bar label{display:flex;align-items:baseline;gap:8px}.area-note{font-size:11px}#pref-map{height:clamp(300px,68vw,465px)}.pref-list{max-height:270px}}

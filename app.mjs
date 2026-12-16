@@ -1,4 +1,4 @@
-import {dayType,japanClock,optionsFor,departuresFor,haversine,hm} from './logic.mjs';
+import {dayType,japanClock,optionsFor,departuresFor,haversine,hm,ayameException} from './logic.mjs';
 
 function node(tag, text='', cls='') {
  const n=document.createElement(tag); n.textContent=text; if(cls)n.className=cls; return n;
@@ -47,7 +47,7 @@ async function main() {
  }
  $('from').value=from;
  function seq(r){return r.days[dayType(date.value,data)??'weekday'];}
- function directions(r){return optionsFor(seq(r),from,to,hub);}
+ function directions(r){return ayameException(date.value,stops.get(from)?.name,stops.get(to)?.name)==='festival-stop'?[]:optionsFor(seq(r),from,to,hub);}
  function choose(r,shouldFit=true){
   active=r?.id??'';render(true);
   if(shouldFit){const selected=r?(directions(r)[0]??seq(r).map(x=>x.stop)).map(id=>stops.get(id).point).filter(Boolean):allPoints;fit(selected);}
@@ -106,6 +106,9 @@ async function main() {
   const out=$('journey');out.replaceChildren();
   if(!to){out.append(node('p','降りる停留所を選ぶと、通る路線と停留所の順番を確認できます。','hint'));return;}
   if(from===to){out.append(node('p','乗る停留所と降りる停留所を別に選んでください。','hint'));return;}
+  if(ayameException(date.value,stops.get(from).name,stops.get(to).name)==='festival-stop'){
+   out.append(node('p','2027年1月10日は選んだ停留所が終日休止です。別の停留所を選んでください。','hint'));return;
+  }
   const hits=routes.flatMap(r=>directions(r).slice(0,1).map(path=>({r,path}))).sort((a,b)=>a.path.length-b.path.length);
   if(!hits.length){out.append(node('p','駅をまたがずに結ぶ路線は見つかりません。乗り継ぎや別経路は公式案内をご確認ください。','hint'));return;}
   for(const {r,path} of hits){
@@ -122,6 +125,13 @@ async function main() {
   const out=$('departures'); out.replaceChildren();
   const mode=dayType(date.value,data);
   if(!mode){out.append(node('p','この日付の運行日区分は確認できません。下の市公式案内をご確認ください。'),link('公式時刻表',data.sources.timetable));return;}
+  const special=ayameException(date.value,stops.get(from).name);
+  if(special){
+   const message=special==='festival-stop'
+    ? '2027年1月10日：'+stops.get(from).name+'は終日休止です。'
+    : '年末年始は便ごとに変更があるため、発車予定を表示していません。公式時刻表の欄外をご確認ください。';
+   out.append(node('p',message),link(special==='festival-stop'?'公式の運行変更案内 ↗':'公式時刻表・利用ガイド ↗',special==='festival-stop'?'https://bus.shibata.jp/map/ayame/':data.sources.guide));return;
+  }
   const now=japanClock();const today=date.value===now.date;
   const before=date.value<now.date;
   const candidates=active?routes.filter(r=>r.id===active):routes;
@@ -145,8 +155,6 @@ async function main() {
   }
   if(!count)out.append(node('p','選んだ路線・日付に、この停留所からの発車時刻はありません。','hint'));
   else if(today&&!upcoming)out.append(node('p','今日の掲載便は終了しました。別の日は日付を変更してください。','hint'));
-  if(date.value.slice(5)>='12-29'|| date.value.slice(5)<='01-03')
-   out.append(node('p','年末年始の特別運行は反映していません。乗る前に公式案内をご確認ください。','hint'));
  }
  function render(refreshRoutes=false){if(refreshRoutes)renderRoutes();renderList();renderMap();renderJourney();renderTimes();}
  $('query').addEventListener('input',()=>{if(!$('listbox').open)$('listbox').open=true;renderList();});
@@ -157,7 +165,7 @@ async function main() {
   from=hub;to=data.stops.find(s=>s.name==='新発田城址公園').id;$('from').value=from;$('to').value=to;choose(routes[0]);
  });
  $('home').addEventListener('click',()=>choose(null));
- date.addEventListener('change',()=>render());
+ date.addEventListener('change',()=>{render();});
  $('locate').addEventListener('click',()=>{
   const msg=$('loc-status');
   if(!navigator.geolocation){msg.textContent='このブラウザでは現在地を取得できません。';return;}
