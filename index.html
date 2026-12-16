@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111219">
+<meta name="description" content="新発田のあやめバス。乗る停留所・降りる停留所と発車予定をスマホで確認。">
+<title>新発田バスネットワークマップ</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css">
+<script src="vendor/leaflet/leaflet.js"></script><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#search">停留所検索へ</a>
+<header class="mast">
+ <div class="mast-inner">
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 32V14q0-4 4-4h16q4 0 4 4v18M12 24h24M12 32h24M15 32v5m18-5v5M18 28h1m10 0h1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>SB / 01</span></div>
+  <div><div class="eyebrow">SHIBATA // TRANSIT NETWORK</div><h1>新発田<span>バスマップ</span></h1></div>
+  <div class="mast-meta"><b>あやめバス</b><span>新発田市街地循環</span></div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="intro" aria-label="対象路線"><p>停留所から、乗るバスを見つける。</p><span><b id="summary">4 方面</b> / あやめバス対応 <i>予定ダイヤ</i></span></section>
+ <div class="layout">
+  <section class="map-frame" aria-label="停留所地図">
+   <div class="section-bar"><div><span>01 / MAP</span><h2>停留所マップ</h2></div><div class="map-actions"><button type="button" id="home" title="全体表示" aria-label="地図を全体表示">全体</button><button type="button" id="locate">◎ 現在地</button></div></div>
+   <div id="map" role="region" aria-label="あやめバスの地図"></div>
+   <div class="map-note"><span>● 停留所　┄ 停留所を結ぶ概略線（実際の走行経路ではありません）</span><span id="loc-status" role="status"></span></div>
+  </section>
+  <section class="controls" aria-label="バス検索">
+   <div class="section-bar"><div><span>02 / ROUTE</span><h2 id="search">乗るバスを探す</h2></div></div>
+   <div class="panel">
+    <div class="routebar" id="routebar" aria-label="路線で絞り込む"></div>
+    <label for="query">停留所名で探す</label><input id="query" type="search" placeholder="例：新発田駅、城址、イオン" autocomplete="off">
+    <details id="listbox" open><summary id="list-title">停留所一覧</summary><ul id="stoplist" class="stoplist"></ul></details>
+    <div class="fields"><label>乗る停留所<select id="from"></select></label><label>降りる停留所<select id="to"></select></label></div>
+    <div class="examples"><button type="button" id="castle">例：新発田駅 → 城址公園</button><button type="button" id="clear">降りる停留所を解除</button></div>
+    <div id="journey" aria-live="polite"></div>
+   </div>
+  </section>
+  <section class="schedule" aria-labelledby="sched-title">
+   <div class="section-bar"><div><span>03 / TIMETABLE</span><h2 id="sched-title">停留所の発車予定</h2></div><label class="date-label">日付 <input type="date" id="date"></label></div>
+   <div id="departures" class="departures" aria-live="polite">公式ダイヤを読み込み中…</div>
+   <p class="notice">新発田市の2026年4月1日改正ダイヤ。実際の位置・遅れ・運休情報は表示しません。年末年始・臨時変更・経由先は公式案内を確認してください。</p>
+  </section>
+ </div>
+ <footer>路線・時刻：<a href="https://www.city.shibata.lg.jp/kurashi/kotsu/bus/ayame/1001436.html">新発田市 あやめバス公式案内</a> · <a href="https://www.city.shibata.lg.jp/kurashi/kotsu/bus/1024502.html">現在位置・運行変更（市案内）</a> ／ 停留所：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P11-2022.html">国土交通省 P11（2022年版、CC BY 4.0、加工）</a> ／ 祝日：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html">内閣府</a> ／ 背景：<a href="https://maps.gsi.go.jp/">地理院タイル</a><br>位置を確認できない停留所も一覧と時刻表に掲載。現在地は許可時のみ取得し、アプリに保存しません。<a href="https://github.com/kumi0708/shibata-bus-network-map">GitHub</a></footer>
+ <noscript>この地図と時刻表の検索には JavaScript が必要です。</noscript>
+</main>
+</body></html>
