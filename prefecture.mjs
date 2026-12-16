@@ -1,4 +1,4 @@
-import {haversine} from './logic.mjs';
+import {haversine} from './logic.mjs?v=niigata-2';
 
 const $=id=>document.getElementById(id);
 const num=new Intl.NumberFormat('ja-JP');

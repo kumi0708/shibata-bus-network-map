@@ -1,4 +1,4 @@
-import {dayType,japanClock,optionsFor,departuresFor,haversine,hm,ayameException} from './logic.mjs';
+import {dayType,japanClock,optionsFor,departuresFor,haversine,hm,ayameException} from './logic.mjs?v=niigata-2';
 
 function node(tag, text='', cls='') {
  const n=document.createElement(tag); n.textContent=text; if(cls)n.className=cls; return n;

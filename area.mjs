@@ -16,7 +16,7 @@ async function show(){
  try {
   $('pref-caution').textContent='この画面は2022年度版の路線・停留所です。現在の運行・時刻は公式案内でお確かめください。';
   if(!controller){
-   loading??=import('./prefecture.mjs').then(mod=>mod.loadPrefecture()).catch(e=>{loading=null;throw e;});
+   loading??=import('./prefecture.mjs?v=niigata-2').then(mod=>mod.loadPrefecture()).catch(e=>{loading=null;throw e;});
    $('pref-summary').textContent='地図データを読み込み中…';
    controller=await loading;
   }
